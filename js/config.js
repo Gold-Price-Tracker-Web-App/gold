@@ -1,6 +1,6 @@
 const GOLD_API_KEY =
   "41f683567db045c29465025a7fcac4fe0967f85b76308ba07cdbaa52ae13a5e3";
-const NEWS_API_KEY = "31ET4YZ65fzovN6u9L5KdwygCeke9SKlpr5jGnLZ";
+const NEWS_API_KEY = "S7EVQ25flMGu7RBEfggT4ePVknCJssAy89Layfbv";
 
 const GOLD_API_URL = "https://api.gold-api.com/price/XAU";
 const NEWS_API_URL =
