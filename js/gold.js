@@ -3,10 +3,10 @@ let currentCurrency = "USD";
 
 async function fetchGoldPrice() {
   try {
-    const response = await fetch(GOLD_API_URL, {
+    let res = await fetch(GOLD_API_URL, {
       headers: { "x-access-token": GOLD_API_KEY }
     });
-    const data = await response.json();
+    let data = await res.json();
     currentOuncePrice = data.price;
     addPriceSnapshot(currentOuncePrice);
     return currentOuncePrice;
@@ -39,14 +39,15 @@ function convertToJOD(usdPrice) {
 function formatPrice(price) {
   if (currentCurrency === "JOD") {
     return (price * JOD_RATE).toFixed(2) + " JOD";
+  } else {
+    return "$" + price.toFixed(2);
   }
-  return "$" + price.toFixed(2);
 }
 
 async function fetchNews() {
   try {
-    const response = await fetch(NEWS_API_URL);
-    const data = await response.json();
+    let res = await fetch(NEWS_API_URL);
+    let data = await res.json();
     return data.data || [];
   } catch (error) {
     console.log("Error fetching news:", error);

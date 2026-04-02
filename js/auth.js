@@ -1,31 +1,29 @@
 function register(name, phone, email, password, gender) {
-  const users = getUsers();
+  let users = getUsers();
+  let exists = users.find(function(u) { return u.email === email; });
 
-  const exists = users.find(function(u) { return u.email === email; });
   if (exists) {
     return { success: false, message: "Email already registered." };
+  } else {
+    let newUser = { name, phone, email, password, gender };
+    users.push(newUser);
+    saveUsers(users);
+    return { success: true };
   }
-
-  const newUser = { name, phone, email, password, gender };
-  users.push(newUser);
-  saveUsers(users);
-
-  return { success: true };
 }
 
 function login(email, password) {
-  const users = getUsers();
-
-  const user = users.find(function(u) {
+  let users = getUsers();
+  let user = users.find(function(u) {
     return u.email === email && u.password === password;
   });
 
   if (!user) {
     return { success: false, message: "Wrong email or password." };
+  } else {
+    saveCurrentUser(user);
+    return { success: true };
   }
-
-  saveCurrentUser(user);
-  return { success: true };
 }
 
 function logout() {
@@ -34,7 +32,7 @@ function logout() {
 }
 
 function requireAuth() {
-  const user = getCurrentUser();
+  let user = getCurrentUser();
   if (!user) {
     window.location.href = "login.html";
   }
