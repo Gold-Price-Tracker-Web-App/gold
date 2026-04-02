@@ -53,8 +53,7 @@ function updateNavbar() {
       uname.style.border = "1px solid rgba(201, 138, 106, 0.2)";
       uname.style.transition = "all 0.3s ease";
 
-      let icon = `<span style="font-size: 14px; background: rgba(201, 138, 106, 0.2); border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;">👤</span>`;
-      uname.innerHTML = `${icon} <span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
+      uname.innerHTML = `<span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
 
       uname.onmouseover = function() {
         this.style.background = "rgba(201, 138, 106, 0.2)";
