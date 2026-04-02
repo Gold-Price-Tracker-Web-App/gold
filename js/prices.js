@@ -19,7 +19,7 @@ function updateAllPrices() {
 
   const timeEls = document.querySelectorAll(".last-updated");
   timeEls.forEach(function(el) {
-    el.textContent = "Updated: " + new Date().toLocaleTimeString();
+   
   });
 }
 
