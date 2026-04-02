@@ -17,8 +17,7 @@ async function startHomePage() {
 }
 
 function updatePriceDisplay() {
-  document.getElementById("ounce-price").textContent =
-    formatPrice(currentOuncePrice);
+  document.getElementById("ounce-price").textContent = formatPrice(currentOuncePrice);
   document.getElementById("ounce-price-sub").textContent =
     (currentOuncePrice * JOD_RATE).toFixed(2) + " JOD / oz";
   document.getElementById("last-updated").textContent =
@@ -26,21 +25,11 @@ function updatePriceDisplay() {
 }
 
 function updateRatesDisplay() {
-  document.getElementById("price-24k").textContent = formatPrice(
-    getKaratPrice("24"),
-  );
-  document.getElementById("price-21k").textContent = formatPrice(
-    getKaratPrice("21"),
-  );
-  document.getElementById("price-18k").textContent = formatPrice(
-    getKaratPrice("18"),
-  );
-  document.getElementById("price-rashadi").textContent = formatPrice(
-    getCoinPrice("rashadi"),
-  );
-  document.getElementById("price-english").textContent = formatPrice(
-    getCoinPrice("english"),
-  );
+  document.getElementById("price-24k").textContent = formatPrice(getKaratPrice("24"));
+  document.getElementById("price-21k").textContent = formatPrice(getKaratPrice("21"));
+  document.getElementById("price-18k").textContent = formatPrice(getKaratPrice("18"));
+  document.getElementById("price-rashadi").textContent = formatPrice(getCoinPrice("rashadi"));
+  document.getElementById("price-english").textContent = formatPrice(getCoinPrice("english"));
   document.getElementById("price-bar").textContent = formatPrice(getBarPrice());
 }
 
@@ -57,15 +46,15 @@ function toggleCurrency(btn) {
 }
 
 function loadChart() {
-  const history = getPriceHistory();
-  const labels = history.map(function (h) {
+  let history = getPriceHistory();
+  let labels = history.map(function (h) {
     return h.date;
   });
-  const prices = history.map(function (h) {
+  let prices = history.map(function (h) {
     return h.price;
   });
 
-  const ctx = document.getElementById("priceChart").getContext("2d");
+  let ctx = document.getElementById("priceChart").getContext("2d");
   myChart = new Chart(ctx, {
     type: "line",
     data: {
@@ -97,7 +86,7 @@ function loadChart() {
 }
 
 function updateChart() {
-  const history = getPriceHistory();
+  let history = getPriceHistory();
   myChart.data.labels = history.map(function (h) {
     return h.date;
   });
@@ -113,21 +102,19 @@ async function loadNews() {
 }
 
 function renderNewsCards() {
-  const container = document.getElementById("news-cards-container");
+  let container = document.getElementById("news-cards-container");
   if (!container) return;
   if (newsArticles.length === 0) {
     container.innerHTML = "";
     return;
   }
   container.innerHTML = newsArticles.map(function(article) {
-    const date = new Date(article.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    let date = new Date(article.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     return '<div class="col-md-4">' +
       '<div class="news-card">' +
         '<img class="news-card-img" src="' + article.image_url + '" alt="" onerror="this.style.display=\'none\'">' +
         '<div class="news-card-body">' +
           '<div class="news-card-meta">' +
-            
-          
           '</div>' +
           '<div class="news-card-title">' + article.title + '</div>' +
           '<div class="news-card-desc">' + article.description + '</div>' +
@@ -139,32 +126,31 @@ function renderNewsCards() {
 }
 
 function updateNavbar() {
-  const user = getCurrentUser();
-  const loginLink = document.getElementById("nav-login");
-  const logoutBtn = document.getElementById("nav-logout");
-  const userName = document.getElementById("nav-username");
+  let user = getCurrentUser();
+  let login = document.getElementById("nav-login");
+  let logoutBtn = document.getElementById("nav-logout");
+  let uname = document.getElementById("nav-username");
 
   if (user) {
-    if (loginLink) loginLink.style.display = "none";
+    if (login) login.style.display = "none";
     if (logoutBtn) logoutBtn.style.display = "inline-block";
-    if (userName) {
-      userName.style.display = "inline-flex";
-      userName.style.alignItems = "center";
-      userName.style.gap = "8px";
-      userName.style.background = "rgba(201, 138, 106, 0.1)";
-      userName.style.padding = "6px 14px";
-      userName.style.borderRadius = "20px";
-      userName.style.border = "1px solid rgba(201, 138, 106, 0.2)";
-      userName.style.transition = "all 0.3s ease";
-      
-      
-      userName.innerHTML = ` <span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
-      
-      userName.onmouseover = function() {
+    if (uname) {
+      uname.style.display = "inline-flex";
+      uname.style.alignItems = "center";
+      uname.style.gap = "8px";
+      uname.style.background = "rgba(201, 138, 106, 0.1)";
+      uname.style.padding = "6px 14px";
+      uname.style.borderRadius = "20px";
+      uname.style.border = "1px solid rgba(201, 138, 106, 0.2)";
+      uname.style.transition = "all 0.3s ease";
+
+      uname.innerHTML = `<span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
+
+      uname.onmouseover = function() {
         this.style.background = "rgba(201, 138, 106, 0.2)";
         this.style.borderColor = "var(--gold)";
       };
-      userName.onmouseout = function() {
+      uname.onmouseout = function() {
         this.style.background = "rgba(201, 138, 106, 0.1)";
         this.style.borderColor = "rgba(201, 138, 106, 0.2)";
       };
@@ -176,9 +162,9 @@ window.onload = function () {
   updateNavbar();
   startHomePage();
 
-  var currencyBtn = document.getElementById("currency-toggle");
-  currencyBtn.addEventListener("click", function () {
-    toggleCurrency(currencyBtn);
+  let btn = document.getElementById("currency-toggle");
+  btn.addEventListener("click", function () {
+    toggleCurrency(btn);
   });
 
   document.getElementById("nav-logout").addEventListener("click", logout);

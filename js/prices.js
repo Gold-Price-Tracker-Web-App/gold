@@ -17,9 +17,9 @@ function updateAllPrices() {
   document.getElementById("price-bar").textContent = formatPrice(getBarPrice());
   document.getElementById("price-ounce").textContent = formatPrice(currentOuncePrice);
 
-  const timeEls = document.querySelectorAll(".last-updated");
+  let timeEls = document.querySelectorAll(".last-updated");
   timeEls.forEach(function(el) {
-   
+
   });
 }
 
@@ -35,32 +35,32 @@ function toggleCurrency(btn) {
 }
 
 function updateNavbar() {
-  const user = getCurrentUser();
-  const loginLink = document.getElementById("nav-login");
-  const logoutBtn = document.getElementById("nav-logout");
-  const userName = document.getElementById("nav-username");
+  let user = getCurrentUser();
+  let login = document.getElementById("nav-login");
+  let logoutBtn = document.getElementById("nav-logout");
+  let uname = document.getElementById("nav-username");
 
   if (user) {
-    if (loginLink) loginLink.style.display = "none";
+    if (login) login.style.display = "none";
     if (logoutBtn) logoutBtn.style.display = "inline-block";
-    if (userName) {
-      userName.style.display = "inline-flex";
-      userName.style.alignItems = "center";
-      userName.style.gap = "8px";
-      userName.style.background = "rgba(201, 138, 106, 0.1)";
-      userName.style.padding = "6px 14px";
-      userName.style.borderRadius = "20px";
-      userName.style.border = "1px solid rgba(201, 138, 106, 0.2)";
-      userName.style.transition = "all 0.3s ease";
-      
-      const icon = `<span style="font-size: 14px; background: rgba(201, 138, 106, 0.2); border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;">👤</span>`;
-      userName.innerHTML = `${icon} <span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
-      
-      userName.onmouseover = function() {
+    if (uname) {
+      uname.style.display = "inline-flex";
+      uname.style.alignItems = "center";
+      uname.style.gap = "8px";
+      uname.style.background = "rgba(201, 138, 106, 0.1)";
+      uname.style.padding = "6px 14px";
+      uname.style.borderRadius = "20px";
+      uname.style.border = "1px solid rgba(201, 138, 106, 0.2)";
+      uname.style.transition = "all 0.3s ease";
+
+      let icon = `<span style="font-size: 14px; background: rgba(201, 138, 106, 0.2); border-radius: 50%; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;">👤</span>`;
+      uname.innerHTML = `${icon} <span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
+
+      uname.onmouseover = function() {
         this.style.background = "rgba(201, 138, 106, 0.2)";
         this.style.borderColor = "var(--gold)";
       };
-      userName.onmouseout = function() {
+      uname.onmouseout = function() {
         this.style.background = "rgba(201, 138, 106, 0.1)";
         this.style.borderColor = "rgba(201, 138, 106, 0.2)";
       };
@@ -72,8 +72,8 @@ window.onload = function() {
   updateNavbar();
   startPricesPage();
 
-  var currencyBtn = document.getElementById("currency-toggle");
-  currencyBtn.addEventListener("click", function() { toggleCurrency(currencyBtn); });
+  let btn = document.getElementById("currency-toggle");
+  btn.addEventListener("click", function() { toggleCurrency(btn); });
 
   document.getElementById("nav-logout").addEventListener("click", logout);
 };

@@ -1,81 +1,66 @@
 function handleRegister() {
-  const name = document.getElementById("reg-name").value.trim();
-  const phone = document.getElementById("reg-phone").value.trim();
-  const email = document.getElementById("reg-email").value.trim();
-  const password = document.getElementById("reg-password").value.trim();
-  const gender = document.getElementById("reg-gender").value;
+  let name = document.getElementById("reg-name").value.trim();
+  let phone = document.getElementById("reg-phone").value.trim();
+  let email = document.getElementById("reg-email").value.trim();
+  let password = document.getElementById("reg-password").value.trim();
+  let gender = document.getElementById("reg-gender").value;
+  let err = document.getElementById("reg-error");
+  let success = document.getElementById("reg-success");
+  err.style.display = "none";
+  success.style.display = "none";
 
-  const errorEl = document.getElementById("reg-error");
-  const successEl = document.getElementById("reg-success");
-  errorEl.style.display = "none";
-  successEl.style.display = "none";
-
-  const nameRegex = /^[a-zA-Z\s]{2,50}$/;
-  const phoneRegex = /^07\d{8}$/;
-  const emailRegex = /^[^\s@]+@(yahoo|gmail|outlook|hotmail)\.[a-zA-Z]{2,}$/i;
-  const passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/;
+  let nameRegex = /^[a-zA-Z\s]{2,50}$/;
+  let phoneRegex = /^07\d{8}$/;
+  let emailRegex = /^[^\s@]+@(yahoo|gmail|outlook|hotmail)\.[a-zA-Z]{2,}$/i;
+  let passwordRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/;
 
   if (!name || !phone || !email || !password || !gender) {
-    errorEl.textContent = "Please fill in all fields.";
-    errorEl.style.display = "block";
-    return;
-  }
-
-  if (!nameRegex.test(name)) {
-    errorEl.textContent = "Name must contain only letters and space (2-50 chars).";
-    errorEl.style.display = "block";
-    return;
-  }
-
-  if (!phoneRegex.test(phone)) {
-    errorEl.textContent = "Phone number must be exactly 10 digits and start with 07.";
-    errorEl.style.display = "block";
-    return;
-  }
-
-  if (!emailRegex.test(email)) {
-    errorEl.textContent = "Email must be a yahoo, gmail, outlook, or hotmail address.";
-    errorEl.style.display = "block";
-    return;
-  }
-
-  if (!passwordRegex.test(password)) {
-    errorEl.textContent = "Password must be min 8 chars, with at least one letter and one number.";
-    errorEl.style.display = "block";
-    return;
-  }
-
-  const result = register(name, phone, email, password, gender);
-
-  if (result.success) {
-    login(email, password);
-    successEl.textContent = "Account created! Redirecting to dashboard...";
-    successEl.style.display = "block";
-    setTimeout(function() {
-      window.location.href = "index.html";
-    }, 1000);
+    err.textContent = "Please fill in all fields.";
+    err.style.display = "block";
+  } else if (!nameRegex.test(name)) {
+    err.textContent = "Name must contain only letters and space (2-50 chars).";
+    err.style.display = "block";
+  } else if (!phoneRegex.test(phone)) {
+    err.textContent = "Phone number must be exactly 10 digits and start with 07.";
+    err.style.display = "block";
+  } else if (!emailRegex.test(email)) {
+    err.textContent = "Email must be a yahoo, gmail, outlook, or hotmail address.";
+    err.style.display = "block";
+  } else if (!passwordRegex.test(password)) {
+    err.textContent = "Password must be min 8 chars, with at least one letter and one number.";
+    err.style.display = "block";
   } else {
-    errorEl.textContent = result.message;
-    errorEl.style.display = "block";
+    let result = register(name, phone, email, password, gender);
+    if (result.success) {
+      login(email, password);
+      success.textContent = "Account created! Redirecting to dashboard...";
+      success.style.display = "block";
+      setTimeout(function() {
+        window.location.href = "index.html";
+      }, 1000);
+    } else {
+      err.textContent = result.message;
+      err.style.display = "block";
+    }
   }
 }
 
 window.onload = function() {
   if (getCurrentUser()) {
     window.location.href = "index.html";
-    return;
-  }
-  document.getElementById("register-btn").addEventListener("click", handleRegister);
+  } else {
+    document.getElementById("register-btn").addEventListener("click", handleRegister);
 
-  const showPasswordCheckbox = document.getElementById("show-reg-password");
-  if (showPasswordCheckbox) {
-    showPasswordCheckbox.addEventListener("change", function() {
-      const passwordInput = document.getElementById("reg-password");
-      if (this.checked) {
-        passwordInput.type = "text";
-      } else {
-        passwordInput.type = "password";
-      }
-    });
+    let cb = document.getElementById("show-reg-password");
+    if (cb) {
+      cb.addEventListener("change", function() {
+        let pass = document.getElementById("reg-password");
+        if (this.checked) {
+          pass.type = "text";
+        } else {
+          pass.type = "password";
+        }
+      });
+    }
   }
 };
