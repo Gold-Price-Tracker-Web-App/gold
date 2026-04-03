@@ -94,7 +94,7 @@ function getRandomArticles(articles, count = 3) {
 }
 
 async function fetchNews() {
-  const apiKey = "b27fc830098bf8ab4bd2cf3a995e4cf8"; 
+  const apiKey = "6bb862fbabbc8d5f79b48273f55f4360"; 
 
   try {
     const res = await fetch(
