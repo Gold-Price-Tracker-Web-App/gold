@@ -6,7 +6,7 @@ async function startHomePage() {
   updatePriceDisplay();
   updateRatesDisplay();
   loadChart();
-  loadNews();
+  await loadNews();
 
   setInterval(async function () {
     await fetchGoldPrice();
@@ -47,24 +47,18 @@ function toggleCurrency(btn) {
 
 function loadChart() {
   let history = getPriceHistory();
-  let labels = history.map(function (h) {
-    return h.date;
-  });
-  let prices = history.map(function (h) {
-    return h.price;
-  });
 
   let ctx = document.getElementById("priceChart").getContext("2d");
   myChart = new Chart(ctx, {
     type: "line",
     data: {
-      labels: labels,
+      labels: history.map(h => h.date),
       datasets: [
         {
           label: "Gold Price (USD/oz)",
-          data: prices,
-          borderColor: "#c98a6a",
-          backgroundColor: "rgba(201,138,106,0.1)",
+          data: history.map(h => h.price),
+          borderColor: "#c9b46a",
+          backgroundColor: "rgba(245, 226, 61, 0.1)",
           borderWidth: 2,
           pointRadius: 3,
           tension: 0.4,
@@ -76,6 +70,7 @@ function loadChart() {
       responsive: true,
       plugins: {
         legend: { labels: { color: "#e8e4e0" } },
+        tooltip:{enabled:false}
       },
       scales: {
         x: { ticks: { color: "#ffffff" }, grid: { color: "#2a2435" } },
@@ -87,43 +82,78 @@ function loadChart() {
 
 function updateChart() {
   let history = getPriceHistory();
-  myChart.data.labels = history.map(function (h) {
-    return h.date;
-  });
-  myChart.data.datasets[0].data = history.map(function (h) {
-    return h.price;
-  });
+  myChart.data.labels = history.map(h => h.date);
+  myChart.data.datasets[0].data = history.map(h => h.price);
   myChart.update();
+}
+
+
+function getRandomArticles(articles, count = 3) {
+  let shuffled = [...articles].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, count);
+}
+
+async function fetchNews() {
+  const apiKey = "b27fc830098bf8ab4bd2cf3a995e4cf8"; 
+
+  try {
+    const res = await fetch(
+      `https://gnews.io/api/v4/search?q=gold&lang=en&max=10&apikey=${apiKey}`
+    );
+
+    const data = await res.json();
+    return data.articles || [];
+  } catch (err) {
+    console.error("News fetch error:", err);
+    return [];
+  }
 }
 
 async function loadNews() {
   newsArticles = await fetchNews();
-  renderNewsCards();
+
+  renderNewsCards(getRandomArticles(newsArticles));
+
+  setInterval(() => {
+    renderNewsCards(getRandomArticles(newsArticles));
+  }, 600000);
+
 }
 
-function renderNewsCards() {
+function renderNewsCards(articlesToShow) {
   let container = document.getElementById("news-cards-container");
   if (!container) return;
-  if (newsArticles.length === 0) {
-    container.innerHTML = "";
+
+  if (!articlesToShow || articlesToShow.length === 0) {
+    container.innerHTML = "<p class='text-center text-muted'>No news available</p>";
     return;
   }
-  container.innerHTML = newsArticles.map(function(article) {
-    let date = new Date(article.published_at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+  container.innerHTML = articlesToShow.map(function(article) {
+
+    let date = article.publishedAt
+      ? new Date(article.publishedAt).toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        })
+      : "";
+
     return '<div class="col-md-4">' +
       '<div class="news-card">' +
-        '<img class="news-card-img" src="' + article.image_url + '" alt="" onerror="this.style.display=\'none\'">' +
+        '<img class="news-card-img" src="' + (article.image || "") + '" alt="" onerror="this.style.display=\'none\'">' +
         '<div class="news-card-body">' +
-          '<div class="news-card-meta">' +
-          '</div>' +
-          '<div class="news-card-title">' + article.title + '</div>' +
-          '<div class="news-card-desc">' + article.description + '</div>' +
-          '<a href="' + article.url + '" target="_blank" rel="noopener" class="news-card-link">Read Article </a>' +
+          '<div class="news-card-meta">' + date + '</div>' +
+          '<div class="news-card-title">' + (article.title || "") + '</div>' +
+          '<div class="news-card-desc">' + (article.description || "") + '</div>' +
+          '<a href="' + article.url + '" target="_blank" rel="noopener" class="news-card-link">Read Article</a>' +
         '</div>' +
       '</div>' +
     '</div>';
+
   }).join("");
 }
+
 
 function updateNavbar() {
   let user = getCurrentUser();
@@ -134,6 +164,7 @@ function updateNavbar() {
   if (user) {
     if (login) login.style.display = "none";
     if (logoutBtn) logoutBtn.style.display = "inline-block";
+
     if (uname) {
       uname.style.display = "inline-flex";
       uname.style.alignItems = "center";
@@ -147,12 +178,14 @@ function updateNavbar() {
       uname.innerHTML = `<span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
 
       uname.onmouseover = function() {
-        this.style.background = "rgba(201, 138, 106, 0.2)";
+        this.style.background = "var(--gold)";
+       
         this.style.borderColor = "var(--gold)";
       };
+
       uname.onmouseout = function() {
-        this.style.background = "rgba(201, 138, 106, 0.1)";
-        this.style.borderColor = "rgba(201, 138, 106, 0.2)";
+        this.style.background = "rgba(201, 176, 106, 0.1)";
+        this.style.borderColor = "rgba(183, 167, 64, 0.2)";
       };
     }
   }
