@@ -1,10 +1,10 @@
 const GOLD_API_KEY =
   "41f683567db045c29465025a7fcac4fe0967f85b76308ba07cdbaa52ae13a5e3";
-const NEWS_API_KEY = "S7EVQ25flMGu7RBEfggT4ePVknCJssAy89Layfbv";
+const NEWS_API_KEY = "b27fc830098bf8ab4bd2cf3a995e4cf8";
 
 const GOLD_API_URL = "https://api.gold-api.com/price/XAU";
 const NEWS_API_URL =
-  "https://api.thenewsapi.com/v1/news/all?search=gold+XAU&language=en&limit=10&api_token=" +
+  "https://gnews.io/api/v4/search?q=technology&lang=en&max=5&apikey=" +
   NEWS_API_KEY;
 
 const JOD_RATE = 0.709;

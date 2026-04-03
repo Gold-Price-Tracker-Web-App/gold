@@ -5,9 +5,9 @@
 }
 
 :root {
-  --gold: #c98a6a;
-  --gold-light: #e2a87b;
-  --gold-dim: #8a5c3e;
+  --gold: #c9b66a;
+  --gold-light: #bcb244;
+  --gold-dim: #8a7f3e;
   --gold-glow: rgba(201, 138, 106, 0.15);
   --bg: #0d0b10;
   --bg-2: #121017;
@@ -54,8 +54,6 @@ body {
 .logo-icon {
   width: 32px;
   height: 32px;
-  background: linear-gradient(145deg, rgba(201, 138, 106, 0.22), rgba(201, 138, 106, 0.06));
-  border: 1px solid rgba(201, 138, 106, 0.3);
   border-radius: 8px;
   display: inline-flex;
   align-items: center;
