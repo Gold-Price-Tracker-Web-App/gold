@@ -17,7 +17,8 @@ async function startHomePage() {
 }
 
 function updatePriceDisplay() {
-  document.getElementById("ounce-price").textContent = formatPrice(currentOuncePrice);
+  document.getElementById("ounce-price").textContent =
+    formatPrice(currentOuncePrice);
   document.getElementById("ounce-price-sub").textContent =
     (currentOuncePrice * JOD_RATE).toFixed(2) + " JOD / oz";
   document.getElementById("last-updated").textContent =
@@ -25,11 +26,21 @@ function updatePriceDisplay() {
 }
 
 function updateRatesDisplay() {
-  document.getElementById("price-24k").textContent = formatPrice(getKaratPrice("24"));
-  document.getElementById("price-21k").textContent = formatPrice(getKaratPrice("21"));
-  document.getElementById("price-18k").textContent = formatPrice(getKaratPrice("18"));
-  document.getElementById("price-rashadi").textContent = formatPrice(getCoinPrice("rashadi"));
-  document.getElementById("price-english").textContent = formatPrice(getCoinPrice("english"));
+  document.getElementById("price-24k").textContent = formatPrice(
+    getKaratPrice("24"),
+  );
+  document.getElementById("price-21k").textContent = formatPrice(
+    getKaratPrice("21"),
+  );
+  document.getElementById("price-18k").textContent = formatPrice(
+    getKaratPrice("18"),
+  );
+  document.getElementById("price-rashadi").textContent = formatPrice(
+    getCoinPrice("rashadi"),
+  );
+  document.getElementById("price-english").textContent = formatPrice(
+    getCoinPrice("english"),
+  );
   document.getElementById("price-bar").textContent = formatPrice(getBarPrice());
 }
 
@@ -52,11 +63,11 @@ function loadChart() {
   myChart = new Chart(ctx, {
     type: "line",
     data: {
-      labels: history.map(h => h.date),
+      labels: history.map((h) => h.date),
       datasets: [
         {
           label: "Gold Price (USD/oz)",
-          data: history.map(h => h.price),
+          data: history.map((h) => h.price),
           borderColor: "#c9b46a",
           backgroundColor: "rgba(245, 226, 61, 0.1)",
           borderWidth: 2,
@@ -70,7 +81,7 @@ function loadChart() {
       responsive: true,
       plugins: {
         legend: { labels: { color: "#e8e4e0" } },
-        tooltip:{enabled:false}
+        tooltip: { enabled: false },
       },
       scales: {
         x: { ticks: { color: "#ffffff" }, grid: { color: "#2a2435" } },
@@ -82,11 +93,10 @@ function loadChart() {
 
 function updateChart() {
   let history = getPriceHistory();
-  myChart.data.labels = history.map(h => h.date);
-  myChart.data.datasets[0].data = history.map(h => h.price);
+  myChart.data.labels = history.map((h) => h.date);
+  myChart.data.datasets[0].data = history.map((h) => h.price);
   myChart.update();
 }
-
 
 function getRandomArticles(articles, count = 3) {
   let shuffled = [...articles].sort(() => 0.5 - Math.random());
@@ -94,15 +104,12 @@ function getRandomArticles(articles, count = 3) {
 }
 
 async function fetchNews() {
-  const apiKey = "6bb862fbabbc8d5f79b48273f55f4360"; 
-
   try {
     const res = await fetch(
-      `https://gnews.io/api/v4/search?q=gold&lang=en&max=10&apikey=${apiKey}`
+      "https://newsdata.io/api/1/latest?apikey=pub_8c70cffdbf7243b487af041af698ff1a&q=gold+price+market+XAU&language=en&category=business",
     );
-
     const data = await res.json();
-    return data.articles || [];
+    return data.results || [];
   } catch (err) {
     console.error("News fetch error:", err);
     return [];
@@ -117,7 +124,6 @@ async function loadNews() {
   setInterval(() => {
     renderNewsCards(getRandomArticles(newsArticles));
   }, 600000);
-
 }
 
 function renderNewsCards(articlesToShow) {
@@ -125,35 +131,47 @@ function renderNewsCards(articlesToShow) {
   if (!container) return;
 
   if (!articlesToShow || articlesToShow.length === 0) {
-    container.innerHTML = "<p class='text-center text-muted'>No news available</p>";
+    container.innerHTML =
+      "<p class='text-center text-muted'>No news available</p>";
     return;
   }
 
-  container.innerHTML = articlesToShow.map(function(article) {
+  container.innerHTML = articlesToShow
+    .map(function (article) {
+      let date = article.pubDate
+        ? new Date(article.pubDate).toLocaleDateString("en-US", {
+            month: "short",
+            day: "numeric",
+            year: "numeric",
+          })
+        : "";
 
-    let date = article.publishedAt
-      ? new Date(article.publishedAt).toLocaleDateString("en-US", {
-          month: "short",
-          day: "numeric",
-          year: "numeric"
-        })
-      : "";
-
-    return '<div class="col-md-4">' +
-      '<div class="news-card">' +
-        '<img class="news-card-img" src="' + (article.image || "") + '" alt="" onerror="this.style.display=\'none\'">' +
+      return (
+        '<div class="col-md-4">' +
+        '<div class="news-card">' +
+        '<img class="news-card-img" src="' +
+        (article.image_url || "") +
+        '" alt="" onerror="this.style.display=\'none\'">' +
         '<div class="news-card-body">' +
-          '<div class="news-card-meta">' + date + '</div>' +
-          '<div class="news-card-title">' + (article.title || "") + '</div>' +
-          '<div class="news-card-desc">' + (article.description || "") + '</div>' +
-          '<a href="' + article.url + '" target="_blank" rel="noopener" class="news-card-link">Read Article</a>' +
-        '</div>' +
-      '</div>' +
-    '</div>';
-
-  }).join("");
+        '<div class="news-card-meta">' +
+        date +
+        "</div>" +
+        '<div class="news-card-title">' +
+        (article.title || "") +
+        "</div>" +
+        '<div class="news-card-desc">' +
+        (article.description || "") +
+        "</div>" +
+        '<a href="' +
+        article.link +
+        '" target="_blank" rel="noopener" class="news-card-link">Read Article</a>' +
+        "</div>" +
+        "</div>" +
+        "</div>"
+      );
+    })
+    .join("");
 }
-
 
 function updateNavbar() {
   let user = getCurrentUser();
@@ -177,13 +195,13 @@ function updateNavbar() {
 
       uname.innerHTML = `<span class="fw-medium text-white" style="letter-spacing: 0.5px; font-size: 13px;">${user.name}</span>`;
 
-      uname.onmouseover = function() {
+      uname.onmouseover = function () {
         this.style.background = "var(--gold)";
-       
+
         this.style.borderColor = "var(--gold)";
       };
 
-      uname.onmouseout = function() {
+      uname.onmouseout = function () {
         this.style.background = "rgba(201, 176, 106, 0.1)";
         this.style.borderColor = "rgba(183, 167, 64, 0.2)";
       };
