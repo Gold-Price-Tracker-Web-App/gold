@@ -1,3 +1,7 @@
+function generateUserId() {
+  return 'user_' + Date.now().toString(36) + '_' + Math.random().toString(36).substr(2, 9);
+}
+
 function register(name, phone, email, password, gender) {
   let users = getUsers();
   let exists = users.find(function(u) { return u.email === email; });
@@ -5,7 +9,7 @@ function register(name, phone, email, password, gender) {
   if (exists) {
     return { success: false, message: "Email already registered." };
   } else {
-    let newUser = { name, phone, email, password, gender };
+    let newUser = { id: generateUserId(), name, phone, email, password, gender };
     users.push(newUser);
     saveUsers(users);
     return { success: true };
@@ -14,14 +18,19 @@ function register(name, phone, email, password, gender) {
 
 function login(email, password) {
   let users = getUsers();
-  let user = users.find(function(u) {
+  let idx = users.findIndex(function(u) {
     return u.email === email && u.password === password;
   });
 
-  if (!user) {
+  if (idx === -1) {
     return { success: false, message: "Wrong email or password." };
   } else {
-    saveCurrentUser(user);
+    // Migrate: assign ID to legacy users who don't have one yet
+    if (!users[idx].id) {
+      users[idx].id = generateUserId();
+      saveUsers(users);
+    }
+    saveCurrentUser(users[idx]);
     return { success: true };
   }
 }
