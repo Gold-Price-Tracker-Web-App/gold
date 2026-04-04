@@ -18,12 +18,26 @@ function clearCurrentUser() {
   sessionStorage.removeItem("gpt_current_user");
 }
 
-function getAssets() {
-  return JSON.parse(localStorage.getItem("gpt_assets")) || [];
+function getUserAssetsKey(userId) {
+  return 'gpt_assets_' + userId;
 }
 
-function saveAssets(assets) {
-  localStorage.setItem("gpt_assets", JSON.stringify(assets));
+function getAssets(userId) {
+  if (!userId) {
+    let user = getCurrentUser();
+    userId = user ? user.id : null;
+  }
+  if (!userId) return [];
+  return JSON.parse(localStorage.getItem(getUserAssetsKey(userId))) || [];
+}
+
+function saveAssets(assets, userId) {
+  if (!userId) {
+    let user = getCurrentUser();
+    userId = user ? user.id : null;
+  }
+  if (!userId) return;
+  localStorage.setItem(getUserAssetsKey(userId), JSON.stringify(assets));
 }
 
 function getPriceHistory() {

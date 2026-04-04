@@ -7,6 +7,10 @@ function loadProfileData() {
     document.getElementById("prof-phone").value = user.phone;
     document.getElementById("prof-email").value = user.email;
     document.getElementById("prof-gender").value = user.gender || "male";
+
+    // Display user ID if element exists
+    let idEl = document.getElementById("prof-user-id");
+    if (idEl) idEl.textContent = user.id || "Legacy Account (login again to assign ID)";
   }
 }
 
@@ -63,6 +67,10 @@ function handleSaveProfile() {
         users[idx].gender = gender;
         if (password) {
           users[idx].password = password;
+        }
+        // Preserve the unique ID — never overwrite it
+        if (!users[idx].id && user.id) {
+          users[idx].id = user.id;
         }
         saveUsers(users);
         user.name = name;
